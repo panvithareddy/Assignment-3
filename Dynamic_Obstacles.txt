@@ -1,0 +1,37 @@
+Q3: Handling Dynamic Obstacles in UGV Navigation
+
+Introduction: In practical environments, a UGV (Unmanned Ground Vehicle)
+does not operate in a fixed map. Obstacles may appear, disappear, or
+move unpredictably. This requires adaptive path planning techniques.
+
+Challenges: - Environment is unknown or partially known - Obstacles can
+change position - Previously calculated paths may become unsafe
+
+Limitations of Traditional Methods: Algorithms such as Dijkstra and A*
+assume static environments. Once a path is computed, they do not
+automatically adjust to new obstacles, which can lead to failure.
+
+Approach to Solve the Problem:
+
+1.  Continuous Monitoring: The UGV continuously scans its surroundings
+    using sensors.
+
+2.  Dynamic Replanning: Whenever a change is detected, the path is
+    recalculated from the current position.
+
+3.  Use of Advanced Algorithms: Algorithms like D* Lite are used to
+    efficiently update paths without full recomputation.
+
+4.  Local Adjustment: The vehicle may temporarily avoid obstacles using
+    local decision-making before recalculating the global path.
+
+Working Mechanism: - Initialize path using A* - Start navigation -
+Detect environmental changes - Update grid/map - Recompute or adjust
+path - Continue until destination is reached
+
+Performance Factors: - Speed of replanning - Accuracy of obstacle
+detection - Stability of the path - Computational efficiency
+
+Conclusion: Dynamic obstacle handling is essential for real-world
+navigation. By combining sensing, replanning, and adaptive algorithms,
+UGVs can successfully operate in uncertain and changing environments.
